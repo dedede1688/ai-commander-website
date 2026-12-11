@@ -99,9 +99,9 @@
   }
 
   /* ---------- 滚动入场 ----------
-     元素由脚本统一加 .mi-reveal（CSS 里是透明+下沉），进入视口再加 is-in。
+     白卡区块由脚本统一加 .mi-reveal（CSS 里是透明+下沉），进入视口再加 is-in。
      这样脚本失效时页面依然是完全可见的静态页。 */
-  var blocks = document.querySelectorAll(".mi-canvas .mi-box, .mi-canvas .mi-layerbox");
+  var blocks = document.querySelectorAll("#main .card");
   if (!blocks.length) return;
 
   if (!animate) return; /* 减少动态 / 无 IntersectionObserver：直接呈现终态 */
@@ -116,8 +116,8 @@
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
         entry.target.classList.add("is-in");
-        /* 金额在表格第一次进入视口时才开始跳，滚回来不重复播 */
-        if (entry.target.classList.contains("mi-layerbox") && !counted) {
+        /* 金额在明细表第一次进入视口时才开始跳，滚回来不重复播 */
+        if (entry.target.id === "miLayers" && !counted) {
           counted = true;
           countUp();
         }

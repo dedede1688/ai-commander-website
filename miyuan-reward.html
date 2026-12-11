@@ -26,79 +26,99 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- 与站点其它详情页一致：base 底座 + home-book 的栏目/按钮体系 + 本页样式 -->
     <link rel="stylesheet" href="base.css?v=27" />
-    <link rel="stylesheet" href="miyuan.css?v=2" />
+    <link rel="stylesheet" href="home-book.css?v=24" />
+    <link rel="stylesheet" href="miyuan.css?v=3" />
   </head>
   <body data-page="miyuan">
     <a class="skip-link" href="#main">跳到正文</a>
     <!-- 导航与页脚由 shared.js 统一注入，页面只保留空容器 -->
     <nav class="topnav" id="topnav" aria-label="主导航"></nav>
 
-    <main class="mi-wrap" id="main">
-      <div class="mi-canvas">
-        <header class="mi-top">
-          <!-- 品牌徽标：原图裁切去水印后使用，外层能量环仍由 CSS 绘制 -->
-          <div class="mi-logo">
-            <div class="mi-logo-inner">
-              <img
-                src="素材/觅沅/miyuan-logo-256.webp"
-                width="92"
-                height="92"
-                alt="觅沅臻品"
-                decoding="async"
-              />
-            </div>
-          </div>
-          <h1>广告任务共享奖励图</h1>
+    <main class="wrap site-content" id="main">
+      <!-- ===== 首屏：深蓝横幅，与共建合作/成果展示同构 ===== -->
+      <section class="mi-hero" aria-labelledby="miTitle">
+        <div class="mi-hero-main">
+          <p class="section-kicker">合作方业务说明</p>
+          <h1 id="miTitle">广告任务共享奖励图</h1>
+          <p class="mi-hero-lead">
+            <b>觅沅臻品</b>属于电商 4.0 模式。传统电商缺乏真正的价值归属，平台通过广告任务，把用户创造的价值重新做一次数字化分配，并将广告收益按共享结构返还给参与者。
+          </p>
           <ul class="mi-tags" aria-label="模式关键词">
             <li>电商 4.0</li>
             <li>价值归属</li>
             <li>数字化分配</li>
           </ul>
-        </header>
-
-        <p class="mi-intro">
-          <b>觅沅臻品</b>属于电商 4.0 模式。传统电商缺乏真正的价值归属，我们通过广告任务，把用户创造的价值重新做一次数字化分配，平台将广告收益按共享结构返还给参与者。
-        </p>
-
-        <!-- 基础广告奖励：数据仪表盘 -->
-        <section class="mi-box" aria-labelledby="miBase">
-          <h2 class="mi-title" id="miBase">基础广告奖励 <small>单条 0.05~0.10 元</small></h2>
-          <div class="mi-grid">
-            <div class="mi-stat">
-              <span class="mi-lab">单条广告</span>
-              <b class="mi-val">0.05 ~ 0.10<small>元</small></b>
-            </div>
-            <div class="mi-stat">
-              <span class="mi-lab">每天 9 条（基础任务）</span>
-              <b class="mi-val">0.45 ~ 0.90<small>元</small></b>
-            </div>
-            <div class="mi-stat">
-              <span class="mi-lab">每天 10 条（按 0.05 元下限计）</span>
-              <b class="mi-val">约 0.50<small>元</small></b>
-            </div>
-            <div class="mi-stat">
-              <span class="mi-lab">30 天估算（9 条/天）</span>
-              <b class="mi-val">13.5 ~ 27<small>元/月</small></b>
-            </div>
+          <div class="mi-hero-facts">
+            <span><b>0.05–0.10</b> 元 / 单条</span>
+            <span><b>9</b> 条 / 天</span>
+            <span><b>9</b> 层向上</span>
+            <span><b>5</b> 人 / 层向下</span>
           </div>
-        </section>
+        </div>
+        <!-- 徽标：外圈呼吸光晕，本体 12 秒一圈自转；悬停暂停以便看清字 -->
+        <div class="mi-hero-logo">
+          <img
+            src="素材/觅沅/miyuan-logo-256.webp"
+            width="148"
+            height="148"
+            alt="觅沅臻品"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+      </section>
 
-        <!-- 任务共享奖：核心结构 -->
-        <section class="mi-box" aria-labelledby="miShare">
-          <h2 class="mi-title mi-title-center" id="miShare">任务共享奖：我看第 n 条 → 向上第 n 层 +0.10 元</h2>
+      <!-- ===== 一、基础广告奖励 ===== -->
+      <section class="card" id="miBase" aria-labelledby="miBaseTitle">
+        <p class="section-kicker">基础奖励</p>
+        <h2 class="section-title" id="miBaseTitle">基础广告奖励</h2>
+        <p class="section-lead">单条广告 0.05~0.10 元；基础任务每天 9 条，逐条计酬。</p>
+        <div class="mi-stats">
+          <div class="mi-stat">
+            <span class="mi-stat-lab">单条广告</span>
+            <b class="mi-stat-val">0.05 ~ 0.10<small>元</small></b>
+          </div>
+          <div class="mi-stat">
+            <span class="mi-stat-lab">每天 9 条（基础任务）</span>
+            <b class="mi-stat-val">0.45 ~ 0.90<small>元</small></b>
+          </div>
+          <div class="mi-stat">
+            <span class="mi-stat-lab">每天 10 条（按下限计）</span>
+            <b class="mi-stat-val">约 0.50<small> 元</small></b>
+          </div>
+          <div class="mi-stat">
+            <span class="mi-stat-lab">30 天估算（9 条/天）</span>
+            <b class="mi-stat-val">13.5 ~ 27<small>元/月</small></b>
+          </div>
+        </div>
+        <p class="fine-print">
+          「每天 10 条约 0.50 元」按单条 0.05 元下限计，因此低于 9 条区间的上限；上限 0.10 元时 10 条可达 1.00 元。
+        </p>
+      </section>
 
-          <div class="mi-stage">
-            <!-- 左：向上 9 层，由 miyuan.js 生成 -->
+      <!-- ===== 二、任务共享奖结构 ===== -->
+      <section class="card" id="miShare" aria-labelledby="miShareTitle">
+        <p class="section-kicker">任务共享奖</p>
+        <h2 class="section-title" id="miShareTitle">我看第 n 条，向上第 n 层各加 0.10 元</h2>
+        <p class="section-lead">基础任务每天 9 条，向上封顶 9 层；向下按每层 5 人扩展。中间是计酬规则，两侧是它在两个方向上的展开。</p>
+
+        <div class="mi-stage">
+          <div class="mi-col">
+            <p class="mi-col-cap"><span class="mi-cap-dot mi-cap-up" aria-hidden="true"></span>向上 · 9 层</p>
             <div class="mi-up" id="miUp"></div>
+          </div>
 
-            <!-- 中：核心 -->
+          <div class="mi-col mi-col-center">
             <div class="mi-core">
               <b>9<small>条</small></b>
-              <span>第 n 条 →<br />第 n 层 +0.10</span>
+              <span>第 n 条<br />第 n 层 +0.10</span>
             </div>
+          </div>
 
-            <!-- 右：向下每层 5 人扩展 -->
+          <div class="mi-col">
+            <p class="mi-col-cap"><span class="mi-cap-dot mi-cap-down" aria-hidden="true"></span>向下 · 每层 5 人</p>
             <div class="mi-down">
               <div class="mi-downrow">
                 <div class="mi-line1"><span>第 1 层</span><span class="mi-people">5 人</span></div>
@@ -114,49 +134,63 @@
               </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          <!-- 第 1~9 层明细 -->
-          <div class="mi-layerbox">
-            <h3 class="mi-layertitle">第 1~9 层每日收益明细（每层 5 人扩展）</h3>
-            <table class="mi-table">
-              <caption class="sr-only">
-                觅沅臻品任务共享奖第 1 至第 9 层每日收益明细，按每层 5 人扩展计算，全部为数学结构示意
-              </caption>
-              <thead>
-                <tr>
-                  <th scope="col">层级</th>
-                  <th scope="col">共享人数</th>
-                  <th scope="col" class="mi-col-formula">公式</th>
-                  <th scope="col">日收益</th>
-                </tr>
-              </thead>
-              <tbody id="miLayerBody"></tbody>
-              <tfoot>
-                <tr class="mi-total">
-                  <th scope="row">合计</th>
-                  <td>—</td>
-                  <td>—</td>
-                  <td>—</td>
-                </tr>
-              </tfoot>
-            </table>
-          </div>
+      <!-- ===== 三、九层明细 ===== -->
+      <section class="card" id="miLayers" aria-labelledby="miLayersTitle">
+        <p class="section-kicker">明细</p>
+        <h2 class="section-title" id="miLayersTitle">第 1~9 层每日收益明细</h2>
+        <p class="section-lead">每层按 5 人扩展，单层收益 = 该层人数 × 0.10 元。</p>
 
-          <p class="mi-tip">
-            <b>说明：</b>基础任务每天 9 条，向上封顶 9 层，向下每层 5 人扩展。<br />
-            <span class="mi-warn-inline">第 4 层起人数和金额增长极快，上表仅为数学结构示意；实际受平台合规规则和封顶机制约束，不构成任何收益承诺。</span>
-          </p>
-        </section>
+        <div class="mi-tablewrap">
+          <table class="mi-table">
+            <caption class="sr-only">
+              觅沅臻品任务共享奖第 1 至第 9 层每日收益明细，按每层 5 人扩展计算，全部为数学结构示意
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">层级</th>
+                <th scope="col">共享人数</th>
+                <th scope="col" class="mi-col-formula">公式</th>
+                <th scope="col">日收益</th>
+              </tr>
+            </thead>
+            <tbody id="miLayerBody"></tbody>
+            <tfoot>
+              <tr class="mi-total">
+                <th scope="row">合计</th>
+                <td>—</td>
+                <td class="mi-col-formula">—</td>
+                <td>—</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
 
-        <p class="mi-disclaimer">
-          <span aria-hidden="true">⚠</span> 本图为结构示意，金额为示例估算，不构成任何收益承诺，也不构成招募、返佣或加盟邀约。
+        <p class="mi-warn">
+          <b>注意</b>
+          第 4 层起人数和金额增长极快，上表仅为数学结构示意；实际受平台合规规则和封顶机制约束，不构成任何收益承诺。
         </p>
-      </div>
+      </section>
 
-      <div class="mi-back">
-        <a class="mi-back-btn" href="builders.html">返回共建合作</a>
+      <p class="mi-note">
+        <b>免责说明</b>
+        本页为结构示意，金额为示例估算，不构成任何收益承诺，也不构成招募、返佣或加盟邀约。具体规则以平台正式公布为准。
+      </p>
+
+      <div class="section-actions mi-actions">
+        <a class="action secondary tier-medium-on-light" href="builders.html">返回共建合作</a>
       </div>
     </main>
+
+    <div class="wrap">
+      <footer
+        class="footer-note"
+        id="footerNote"
+        data-footer="觅沅臻品 · 广告任务共享奖励说明 | 本页为结构示意，金额为示例估算，不构成任何收益承诺"
+      ></footer>
+    </div>
 
     <!-- 二维码层：导航「AI 大礼包」与 data-open-qr 元素由 shared.js 唤起 -->
     <div class="qr-layer" id="qrLayer">
@@ -174,15 +208,7 @@
       </div>
     </div>
 
-    <div class="wrap">
-      <footer
-        class="footer-note"
-        id="footerNote"
-        data-footer="觅沅臻品 · 广告任务共享奖励说明 | 本页为结构示意，金额为示例估算，不构成任何收益承诺"
-      ></footer>
-    </div>
-
     <script src="shared.js?v=35"></script>
-    <script src="miyuan.js?v=2"></script>
+    <script src="miyuan.js?v=3"></script>
   </body>
 </html>
