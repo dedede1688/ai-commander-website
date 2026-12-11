@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-23T21:06:16.694Z",
+  "generatedAt": "2026-12-11T14:55:58.517Z",
   "site": "https://www.ai-mmc.cn",
-  "fileCount": 344,
+  "fileCount": 349,
   "note": "文本文件哈希按 LF 归一化；本文件是人工审核过的发布清单，内容变化必须重新生成并复审。",
   "files": [
     {
@@ -176,6 +176,18 @@
       "path": "素材/广告/lzr-ad-tech-2026.webp",
       "bytes": 265052,
       "sha256": "4b4ebd8e95124e8afc1623e163cceedd05c9e097f227bf3233e92e6367d06185",
+      "kind": "binary"
+    },
+    {
+      "path": "素材/觅沅/miyuan-logo-256.webp",
+      "bytes": 18722,
+      "sha256": "ff4f980ef701c06b9d6c527bd91612854f112e7399080c9561d96465df1a44b3",
+      "kind": "binary"
+    },
+    {
+      "path": "素材/觅沅/miyuan-logo-96.webp",
+      "bytes": 4966,
+      "sha256": "e5cd8e1e4ce09cc55ef2fc04ab5cf76cf8d46676774d69ccd20524b947eef6ff",
       "kind": "binary"
     },
     {
@@ -396,14 +408,14 @@
     },
     {
       "path": "builders.css",
-      "bytes": 13731,
-      "sha256": "6b14e3ce3dfa346ce5ac7305e602341c7512ef6f9c69b6d8742b31ba2f1638ca",
+      "bytes": 14849,
+      "sha256": "49cced4d5aa9a148f82c71ea372604accf25e69aed5b51f7dd749badafde31dd",
       "kind": "text"
     },
     {
       "path": "builders.html",
-      "bytes": 39972,
-      "sha256": "7e6db7b19a23459cfb178f5cd92b6ca3d5cab02d460e708abdd0587541b0ff43",
+      "bytes": 40305,
+      "sha256": "3569517c1e82b2ce3e6f8255b210df55055f0121c0af1b65ff35232452c43d84",
       "kind": "text"
     },
     {
@@ -668,6 +680,24 @@
       "path": "member-zhou-yi.html",
       "bytes": 7337,
       "sha256": "863832d3ae83ceb5eed037478497f79c5e5097d80829405b0ae6fd0c164960fe",
+      "kind": "text"
+    },
+    {
+      "path": "miyuan-reward.html",
+      "bytes": 8486,
+      "sha256": "978d99a996a0fcb6a3dcce2594c5704ac049119874f5df6ac679f7f1234b8fb9",
+      "kind": "text"
+    },
+    {
+      "path": "miyuan.css",
+      "bytes": 19629,
+      "sha256": "b74e9f3d47ef3476a76ff81c34afc59d52d0939faa0d90f3d11838ea171bdd6a",
+      "kind": "text"
+    },
+    {
+      "path": "miyuan.js",
+      "bytes": 5024,
+      "sha256": "6460405d74aa6441e411a04901e3b9fbc4f0f4ee6cc86034dde412f8d9a9b30f",
       "kind": "text"
     },
     {
