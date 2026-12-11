@@ -3,19 +3,31 @@
    页面文案已声明「结构示意」，这里只负责把 5 的幂次关系渲染出来，
    不写入任何收益承诺、不读取也不保存任何用户数据。
 
-   动效三条纪律：
-   1. 只用 transform / opacity / box-shadow，不碰布局属性，避免回流；
-   2. 尊重 prefers-reduced-motion：系统要求减少动态时直接给终态；
-   3. 脚本没跑或 IntersectionObserver 缺失时，页面照常完整可读。 */
+   三条纪律：
+   1. 只用 transform / opacity / box-shadow 做动效，不碰布局属性；
+   2. 脚本没跑或没有 IntersectionObserver 时，页面仍是完整可读的静态页；
+   3. 数字先渲染终值，只有确认要播动画时才归零重数。 */
 (function () {
-  /* 是否播放入场与计数。
-     这里不再看 prefers-reduced-motion：本页是合作方指定的展示页，动效是明确要求。
-     只以「浏览器是否支持 IntersectionObserver」兜底——不支持就直接给终态，不隐藏任何内容。 */
+  /* 是否播放入场与计数：不看 prefers-reduced-motion（本页动效为品牌方明确要求），
+     只用 IntersectionObserver 能力兜底 */
   var animate = "IntersectionObserver" in window;
+
+  var fmtMoney = function (v) {
+    return v.toLocaleString("zh-CN", {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+  };
+  var fmtInt = function (v) {
+    return v.toLocaleString("zh-CN");
+  };
+  var pad2 = function (n) {
+    return n < 10 ? "0" + n : String(n);
+  };
 
   /* ---------- 左栏：向上 9 层 ----------
      --mi-i 是自下而上的序号（第 1 层 = 0），CSS 拿它做错峰延迟，
-     光点从第 1 层依次亮到第 9 层。 */
+     青光从第 1 层依次亮到第 9 层。 */
   var up = document.getElementById("miUp");
   if (up) {
     for (var n = 9; n >= 1; n--) {
@@ -27,59 +39,55 @@
     }
   }
 
-  /* ---------- 九层明细表 ---------- */
-  var body = document.getElementById("miLayerBody");
-  if (!body) return;
+  /* ---------- 九层明细：斜切编号列表 ---------- */
+  var list = document.getElementById("miLayerList");
+  if (!list) return;
 
-  var fmtMoney = function (v) {
-    return v.toLocaleString("zh-CN", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    });
-  };
-
-  /* 参与滚动计数的数字节点：{ el, to } */
+  /* 参与滚动计数的数字节点：{ el, to, fmt } */
   var counters = [];
   var totalPeople = 0;
   var totalMoney = 0;
 
   for (var k = 1; k <= 9; k++) {
-    /* 每层 5 人扩展：第 k 层人数 = 5^k，收益 = 人数 × 0.10 元 */
+    /* 每层 5 人拓展：第 k 层人数 = 5^k，收益 = 人数 × 0.10 元 */
     var people = Math.pow(5, k);
     var money = people * 0.1;
     totalPeople += people;
     totalMoney += money;
 
-    /* 单位单独包一层 .mi-unit：窄屏用 CSS 隐去，靠表头表达单位，
-       避免 360px 下四列挤不下、合计被裁掉。 */
-    var tr = document.createElement("tr");
-    tr.innerHTML =
-      '<th scope="row">第 ' + k + " 层</th>" +
-      '<td class="mi-tpeople">' +
-      people.toLocaleString("zh-CN") +
-      '<span class="mi-unit"> 人</span></td>' +
-      '<td class="mi-tformula mi-col-formula">5<sup>' + k + "</sup> × 0.10</td>" +
-      '<td class="mi-tmoney"><span class="mi-num">' +
+    var li = document.createElement("li");
+    li.className = "mi-layer";
+    li.innerHTML =
+      '<span class="mi-badge" aria-hidden="true"><i>' + pad2(k) + "</i></span>" +
+      '<span class="mi-layer-main">' +
+      '<span class="mi-layer-name">第 ' + k + " 层</span>" +
+      '<span class="mi-layer-sub">' + fmtInt(people) + " 人 · 5<sup>" + k + "</sup> × 0.10</span>" +
+      "</span>" +
+      '<span class="mi-layer-val"><span class="mi-num">' +
       fmtMoney(money) +
-      '</span><span class="mi-unit"> 元</span></td>';
-    body.appendChild(tr);
-    counters.push({ el: tr.querySelector(".mi-num"), to: money });
+      "</span><small>元</small></span>";
+    list.appendChild(li);
+
+    counters.push({ el: li.querySelector(".mi-num"), to: money, fmt: fmtMoney });
   }
 
-  var totalRow = document.querySelector(".mi-table tfoot tr.mi-total");
-  if (totalRow) {
-    totalRow.cells[1].innerHTML =
-      totalPeople.toLocaleString("zh-CN") + '<span class="mi-unit"> 人</span>';
-    totalRow.cells[3].innerHTML =
-      '<span class="mi-num">' + fmtMoney(totalMoney) + '</span><span class="mi-unit"> 元</span>';
-    counters.push({ el: totalRow.cells[3].querySelector(".mi-num"), to: totalMoney });
+  /* ---------- 合计块 ---------- */
+  var totalMoneyEl = document.querySelector(".mi-total-num .mi-num");
+  var totalPeopleEl = document.querySelector(".mi-total-sub .mi-num");
+  if (totalMoneyEl) {
+    totalMoneyEl.textContent = fmtMoney(totalMoney);
+    counters.push({ el: totalMoneyEl, to: totalMoney, fmt: fmtMoney });
+  }
+  if (totalPeopleEl) {
+    totalPeopleEl.textContent = fmtInt(totalPeople);
+    counters.push({ el: totalPeopleEl, to: totalPeople, fmt: fmtInt });
   }
 
-  /* ---------- 金额滚动计数（900ms，easeOutCubic） ---------- */
-  /* 要播放计数时先把数字归零，否则会先看到终值再跳回 0 再数上去 */
+  /* ---------- 金额滚动计数（900ms，easeOutCubic） ----------
+     要播放时先把数字归零，否则会先看到终值再跳回 0 再数上去 */
   if (animate) {
     counters.forEach(function (c) {
-      c.el.textContent = fmtMoney(0);
+      c.el.textContent = c.fmt(0);
     });
   }
 
@@ -91,7 +99,7 @@
       var p = Math.min((ts - start) / dur, 1);
       var eased = 1 - Math.pow(1 - p, 3);
       counters.forEach(function (c) {
-        c.el.textContent = fmtMoney(c.to * eased);
+        c.el.textContent = c.fmt(c.to * eased);
       });
       if (p < 1) window.requestAnimationFrame(step);
     }
@@ -99,12 +107,10 @@
   }
 
   /* ---------- 滚动入场 ----------
-     白卡区块由脚本统一加 .mi-reveal（CSS 里是透明+下沉），进入视口再加 is-in。
-     这样脚本失效时页面依然是完全可见的静态页。 */
-  var blocks = document.querySelectorAll("#main .card");
-  if (!blocks.length) return;
-
-  if (!animate) return; /* 减少动态 / 无 IntersectionObserver：直接呈现终态 */
+     区块由脚本统一加 .mi-reveal（CSS 里是透明+下沉），进入视口再加 is-in。
+     脚本失效时页面依然是完全可见的静态页。 */
+  var blocks = document.querySelectorAll("#main .mi-block");
+  if (!blocks.length || !animate) return;
 
   Array.prototype.forEach.call(blocks, function (el) {
     el.classList.add("mi-reveal");
@@ -116,7 +122,7 @@
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
         entry.target.classList.add("is-in");
-        /* 金额在明细表第一次进入视口时才开始跳，滚回来不重复播 */
+        /* 金额在明细区第一次进入视口时才开始跳，滚回来不重复播 */
         if (entry.target.id === "miLayers" && !counted) {
           counted = true;
           countUp();
