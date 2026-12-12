@@ -33,7 +33,11 @@ body[data-page="miyuan"] .footer-note .ft-link:hover {
   --mi-cyan-soft: rgba(76, 194, 255, 0.55);
   --mi-cyan-line: rgba(76, 194, 255, 0.3);
   --mi-cyan-fill: rgba(76, 194, 255, 0.1);
-  --mi-gold: #ffd75e;
+  /* 强调色取自合作方 LOGO：麦穗金 + 山体亮绿 + 外环深绿 */
+  --mi-gold: #efce6a;
+  --mi-wheat: #e0bc5e;
+  --mi-green: #00a078;
+  --mi-green-deep: #005400;
   --mi-text: #eaf2ff;
   --mi-sub: #9db3d6;
   --mi-dim: #7d93b4;
@@ -631,17 +635,17 @@ body[data-page="miyuan"] .footer-note .ft-link:hover {
 .mi-warn {
   margin: var(--space-5) 0 0;
   padding: var(--space-4) var(--space-5);
-  border: 1px solid rgba(255, 120, 120, 0.35);
-  border-left: 3px solid #ff6b6b;
+  border: 1px solid rgba(224, 188, 94, 0.32);
+  border-left: 3px solid var(--mi-wheat);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  background: rgba(90, 20, 26, 0.32);
+  background: linear-gradient(90deg, rgba(0, 84, 0, 0.5), rgba(0, 60, 0, 0.24));
   font-size: var(--fs-tiny-2);
   line-height: 1.85;
-  color: #ffc9c9;
+  color: #cfe8d4;
 }
 .mi-warn b {
   margin-right: var(--space-2);
-  color: #ff8f8f;
+  color: var(--mi-gold);
 }
 .mi-note {
   margin: var(--space-7) 0 0;
