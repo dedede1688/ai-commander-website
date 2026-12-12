@@ -730,6 +730,20 @@ body[data-page="miyuan"] .footer-note .ft-link:hover {
 }
 
 /* ---------- 响应式 ---------- */
+/* 九项明细正好 9 条：宽屏排成 3×3 不留空口；
+   中等宽度仍是 2 列，让最后一项（第 9 层，金额最大）横跨整行收口，
+   避免第 10 格空着像缺角。 */
+@media (min-width: 1101px) {
+  .mi-layers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 769px) and (max-width: 1100px) {
+  .mi-layer:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
 @media (max-width: 1024px) {
   .mi-canvas {
     padding: var(--space-9) var(--space-7) var(--space-8);
