@@ -78,13 +78,13 @@ body[data-page="miyuan"] .footer-note .ft-link:hover {
   text-align: center;
   padding-bottom: var(--space-8);
 }
-/* 顶部标签：两侧斜纹线夹住文字 */
+/* 顶部标签：唯一的副标行，两侧麦穗金线夹住文字，配色取自 LOGO（深绿底 + 麦穗金） */
 .mi-ribbon {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-4);
-  margin: 0 0 var(--space-5);
+  margin: 0 0 var(--space-6);
 }
 .mi-ribbon::before,
 .mi-ribbon::after {
@@ -92,34 +92,24 @@ body[data-page="miyuan"] .footer-note .ft-link:hover {
   flex: 1 1 auto;
   max-width: 120px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--mi-cyan-soft));
+  background: linear-gradient(90deg, transparent, rgba(224, 188, 94, 0.75));
 }
 .mi-ribbon::after {
-  background: linear-gradient(90deg, var(--mi-cyan-soft), transparent);
+  background: linear-gradient(90deg, rgba(224, 188, 94, 0.75), transparent);
 }
 .mi-ribbon span {
-  flex: 0 0 auto;
+  /* 允许收缩换行：窄屏这句偏长，不能撑破容器 */
+  flex: 0 1 auto;
+  min-width: 0;
   font-size: var(--fs-tiny-2);
   font-weight: 700;
   letter-spacing: 2px;
-  color: #a9d8ff;
-  padding: 4px 14px;
-  border: 1px solid var(--mi-cyan-line);
+  color: #f7e3a6;
+  padding: 6px 18px;
+  border: 1px solid rgba(224, 188, 94, 0.55);
   border-radius: 4px;
-  background: rgba(30, 78, 150, 0.28);
-}
-/* 副标条：蓝色渐变底 */
-.mi-strap {
-  display: inline-block;
-  margin: 0 0 var(--space-5);
-  padding: 6px 22px;
-  font-size: var(--fs-tiny-2);
-  font-weight: 700;
-  letter-spacing: 1px;
-  color: #dbeaff;
-  background: linear-gradient(90deg, rgba(20, 60, 130, 0.3), rgba(46, 116, 210, 0.55), rgba(20, 60, 130, 0.3));
-  border-top: 1px solid rgba(120, 195, 255, 0.3);
-  border-bottom: 1px solid rgba(120, 195, 255, 0.3);
+  background: linear-gradient(90deg, rgba(0, 84, 0, 0.5), rgba(0, 130, 90, 0.45), rgba(0, 84, 0, 0.5));
+  box-shadow: inset 0 0 14px rgba(0, 160, 120, 0.18);
 }
 .mi-hero h1 {
   margin: 0 0 var(--space-5);
@@ -815,7 +805,15 @@ body[data-page="miyuan"] .footer-note .ft-link:hover {
   }
   .mi-ribbon::before,
   .mi-ribbon::after {
-    max-width: 40px;
+    max-width: 22px;
+  }
+  .mi-ribbon {
+    gap: var(--space-3);
+  }
+  .mi-ribbon span {
+    padding: 5px 12px;
+    letter-spacing: 1px;
+    font-size: var(--fs-tiny-3);
   }
   .mi-title {
     gap: var(--space-3);
