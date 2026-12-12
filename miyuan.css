@@ -494,9 +494,11 @@ body[data-page="miyuan"] .footer-note .ft-link:hover {
   background: linear-gradient(90deg, rgba(20, 46, 92, 0.5), rgba(8, 16, 34, 0.32));
   transition: border-color var(--duration-med) var(--ease-out), background var(--duration-med) var(--ease-out);
 }
-.mi-layer:hover {
+.mi-layer:hover,
+.mi-layer:focus-within {
   border-color: var(--mi-cyan-soft);
-  background: linear-gradient(90deg, rgba(26, 60, 116, 0.6), rgba(8, 16, 34, 0.4));
+  border-left-color: var(--mi-gold);
+  background: linear-gradient(90deg, rgba(78, 66, 22, 0.5), rgba(10, 20, 40, 0.42));
 }
 /* 斜切编号徽章 */
 .mi-badge {
@@ -551,21 +553,30 @@ body[data-page="miyuan"] .footer-note .ft-link:hover {
   color: var(--mi-sub);
   margin-left: 2px;
 }
-/* 前 3 层：金色强调 */
-.mi-layer:nth-child(-n + 3) {
-  border-left-color: var(--mi-gold);
+/* 九项一律普通色，不做逐层侧重——层级本身用编号表达足够了。
+   金色只作为「指到哪层、哪层亮」的交互反馈，见下方 hover 组。 */
+.mi-layer-name,
+.mi-layer-val {
+  transition: color var(--duration-med) var(--ease-out),
+    text-shadow var(--duration-med) var(--ease-out);
 }
-.mi-layer:nth-child(-n + 3) .mi-layer-name {
+.mi-layer:hover .mi-layer-name,
+.mi-layer:hover .mi-layer-val,
+.mi-layer:focus-within .mi-layer-name,
+.mi-layer:focus-within .mi-layer-val {
   color: var(--mi-gold);
+  text-shadow: 0 0 14px rgba(239, 206, 106, 0.4);
 }
-.mi-layer:nth-child(-n + 3) .mi-layer-val {
-  color: var(--mi-gold);
-  text-shadow: 0 0 14px rgba(255, 215, 94, 0.35);
+.mi-layer:hover .mi-layer-val small,
+.mi-layer:focus-within .mi-layer-val small {
+  color: var(--mi-wheat);
 }
-/* 7 层以后略降，但保持可读 */
-.mi-layer:nth-child(n + 7) .mi-layer-name,
-.mi-layer:nth-child(n + 7) .mi-layer-val {
-  color: #b9cbe4;
+/* 徽章同步点亮，整行是一个整体 */
+.mi-layer:hover .mi-badge,
+.mi-layer:focus-within .mi-badge {
+  border-color: rgba(239, 206, 106, 0.8);
+  background: linear-gradient(135deg, #7a6420 0%, #3a2f0c 100%);
+  box-shadow: 0 0 14px rgba(239, 206, 106, 0.5);
 }
 
 /* 合计：像海报里的主价格块 */
