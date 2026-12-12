@@ -617,6 +617,14 @@ body[data-page="miyuan"] .footer-note .ft-link:hover {
   font-variant-numeric: tabular-nums;
   text-shadow: 0 0 26px rgba(120, 195, 255, 0.5);
   text-align: center;
+  transition: color var(--duration-med) var(--ease-out),
+    text-shadow var(--duration-med) var(--ease-out);
+}
+/* 指到合计数字时转成 LOGO 麦穗金，和九层明细的悬停反馈同一套语言 */
+.mi-total-num:hover,
+.mi-total:hover .mi-total-num {
+  color: var(--mi-gold);
+  text-shadow: 0 0 34px rgba(239, 206, 106, 0.6);
 }
 .mi-total-num small {
   font-size: var(--fs-tiny-1);

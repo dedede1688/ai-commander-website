@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T02:45:30.470Z",
+  "generatedAt": "2026-12-12T02:57:19.723Z",
   "site": "https://www.ai-mmc.cn",
   "fileCount": 349,
   "note": "文本文件哈希按 LF 归一化；本文件是人工审核过的发布清单，内容变化必须重新生成并复审。",
@@ -685,13 +685,13 @@
     {
       "path": "miyuan-reward.html",
       "bytes": 9051,
-      "sha256": "30dcebfdf46f766560e511004cc032fc994148d7ea92e58036ef6096b74f67c0",
+      "sha256": "79a00214cc5386ec5a8d12185ce608f231f1da595eae5646011bfd4c776e4dac",
       "kind": "text"
     },
     {
       "path": "miyuan.css",
-      "bytes": 21821,
-      "sha256": "e3220821111a404a0033897e80f318eb888298562d37d09f87b0f30fdc88e2a6",
+      "bytes": 22158,
+      "sha256": "9ef7691168675b54b9460c37bd64fca1fbfec6902fdfbc6cdc14c7e7c562b9f8",
       "kind": "text"
     },
     {
