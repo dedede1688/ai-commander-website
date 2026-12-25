@@ -28,6 +28,12 @@ jobs:
           node tools/audit-members.cjs
           node tools/check-release.cjs
 
+      # 工作进度门禁：本次改动了发布面（根 html/css/js、素材/、supply-chain/、发布清单）
+      # 却没同步写工作进度文件 → 阻断部署，提示去 docs/进度/ 补写。
+      # 确实无需记录时，在提交信息里加 [skip-progress] 豁免。
+      - name: Check work progress recorded
+        run: node tools/check-progress.cjs
+
       # 只打包真正要上线的文件
       # supply-chain 子站纪律：单页应用旧缓存会使 hash 导航永不重拉数据，
       # 入口链接统一为 supply-chain/?v=N（见 member-data.js / member-wen-ni.html）。

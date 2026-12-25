@@ -8,3 +8,6 @@ Thumbs.db
 # AI 工作区数据，仅本地留存，不进发布包
 .workbuddy/
 .workbuddy-ai/
+
+# 印刷母版不入库：体积大且不在发布清单内，避免被误提交上线
+素材/*.pdf
