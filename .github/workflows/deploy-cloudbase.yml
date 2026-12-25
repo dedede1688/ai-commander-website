@@ -61,6 +61,30 @@ jobs:
       - name: Verify upload matches approved release manifest
         run: node tools/check-release-manifest.cjs _site release-manifest.json
 
+      # ===== 发布内容没变就跳过上传 =====
+      # 上传 47 MB 到国内 CDN 是整条流水线里最慢的一步（历史上多次 25 分钟超时耗尽重试）。
+      # 纯文档 / 纯工具的提交根本不会改动发布内容，却每次都要赌一次上传。
+      # 这里用「发布包指纹」判断：内容与上次成功部署一致 → 跳过上传，直接结束。
+      # 指纹记录放在 Actions 缓存里（只有上传成功后才写入），缓存失效就退回老行为（重新上传），安全。
+      - name: Restore last deployed fingerprint
+        uses: actions/cache/restore@v4
+        with:
+          path: deploy-state.txt
+          key: deploy-state-${{ github.run_id }}
+          restore-keys: |
+            deploy-state-
+
+      - name: Check whether publish content already deployed
+        id: publish
+        run: |
+          if node tools/deploy-state.cjs check --dir _site --state deploy-state.txt; then
+            echo "needs_upload=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::发布内容与上次成功部署一致 → 跳过上传"
+          else
+            echo "needs_upload=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::发布内容有变化或无上次记录 → 需要上传"
+          fi
+
       - name: Install CloudBase CLI
         run: npm install -g @cloudbase/cli
 
@@ -86,6 +110,7 @@ jobs:
       #
       # 两处都没设时下面会报错中止：宁可不部署，也不要推到错误的桶。
       - name: Deploy to CloudBase Static Hosting
+        if: steps.publish.outputs.needs_upload == 'true'
         env:
           TCB_ENV_ID: ${{ vars.CLOUDBASE_ENV_ID || secrets.CLOUDBASE_ENV_ID }}
         run: |
@@ -98,12 +123,14 @@ jobs:
           fi
           echo "部署目标环境：$TCB_ENV_ID"
           tcb login --apiKeyId ${{ secrets.TCB_SECRET_ID }} --apiKey ${{ secrets.TCB_SECRET_KEY }}
-          # 跨境上传偶发 socket hang up / 重试耗尽（历史 3 次：#90/#42374585134×2）。
-          # tcb hosting deploy 为增量幂等，失败重跑只补传缺失文件，故最多尝试 3 次；
-          # 单次 GNU timeout 1500 秒（25 分钟）防挂死。
+          # 跨境上传偶发 socket hang up / 重试耗尽（历史 3 次：#90/#42374585134×2、#51798156265）。
+          # tcb hosting deploy 为增量幂等，失败重跑只补传缺失文件，故最多尝试 3 次。
+          # 单次 timeout 2700 秒（45 分钟）：发布包 47.6 MB、349 件，从境外 runner 传到
+          # 国内 CDN，1500 秒（25 分钟）实测装不下（2026-12-25 run 51798156265 三次全耗尽）。
+          # 先验判定：发布内容没变时本步骤会被整体跳过，不进入这个上传循环。
           for i in 1 2 3; do
             echo "===== CloudBase 上传尝试 $i/3 ====="
-            if timeout 1500 tcb hosting deploy _site --env-id "$TCB_ENV_ID"; then
+            if timeout 2700 tcb hosting deploy _site --env-id "$TCB_ENV_ID"; then
               echo "===== 上传成功（第 $i 次尝试）====="
               exit 0
             fi
@@ -112,6 +139,20 @@ jobs:
           done
           echo "::error::CloudBase 上传连续 3 次失败（含跨轮重试均耗尽）"
           exit 1
+
+      # 上传成功 → 记录本次发布内容的指纹，供下次判断「内容是否变化」
+      - name: Record deployed fingerprint
+        if: steps.publish.outputs.needs_upload == 'true'
+        continue-on-error: true
+        run: node tools/deploy-state.cjs write --dir _site --out deploy-state.txt
+
+      - name: Save deployed fingerprint
+        if: steps.publish.outputs.needs_upload == 'true'
+        continue-on-error: true
+        uses: actions/cache/save@v4
+        with:
+          path: deploy-state.txt
+          key: deploy-state-${{ github.run_id }}
 
       # 增量部署不会删除线上多余文件，这里清理已下线的历史残留（幂等）。
       # 新增下线页面时往列表追加路径；确认清完后可整块删除本步骤。

@@ -73,6 +73,7 @@ curl.exe -sI https://www.ai-mmc.cn/              # 线上验收（不带 -k，�
 ## 六、发布
 
 - **push `main`** → GitHub Actions 自动门禁 → 打包 `_site/` → 清单比对 → CloudBase 上传 → 清退役文件。
+- **发布内容没变就跳过上传**：CI 用 `tools/deploy-state.cjs` 算发布包指纹（与发布清单同一套哈希规则，不含时间戳），指纹存在 Actions 缓存里、**只有上传成功才写入**。内容与上次成功部署一致 → 跳过上传；缓存失效或无记录 → 照常上传。纯文档/纯工具的提交不再赌一次 25~72 分钟的上传。
 - 发布面 = 根 `*.html/*.js/*.css` + `robots.txt`/`sitemap.xml`/`CNAME` + `素材/` + `supply-chain/` = **349 件**；`member-data.js` 被 CI 排除。
 - 上传增量幂等，单次限时 25 分钟，最多 3 轮。
 - 提交前：`git status` 里无 `_site/` `_stage/` `_archive/`；已跟踪文件除本次改动外无意外变更。
