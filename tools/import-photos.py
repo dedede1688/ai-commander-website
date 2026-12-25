@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """联合出版人照片批量转换为WebP
  *
- * 源文件：D:/《AI指挥官》设计/05_营销方案/联合出版人资料/照片/ 下的 jpg 与 png
- * 输出：  素材/照片/NO0XX_姓名.webp
+ * 源文件：外部照片目录（由命令行参数或 PHOTO_SRC 环境变量传入）下的 jpg 与 png
+ * 输出：  仓库内 素材/照片/NO0XX_姓名.webp
  *
  * 规格说明：
  *   - 站内展示为 76×76 圆形头像（.rc-photo）与 96×96（.m-photo），
@@ -10,15 +10,17 @@
  *     放大到 170×240 后浏览器自行裁成圆形，不会切到下巴。
  *   - 与站内已有照片（如 NO019_牛顿老师.webp）保持同规格，便于统一控制体积。
  *
- * 用法：python tools/import-photos.py
+ * 用法：python tools/import-photos.py <源照片目录>
+ *       或  PHOTO_SRC=<源照片目录> python tools/import-photos.py
 """
 from PIL import Image
 import os
 import glob
 import sys
 
-SRC = "D:/《AI指挥官》设计/05_营销方案/联合出版人资料/照片"
-DST = "D:/AI指挥官-网站/素材/照片"
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SRC = sys.argv[1] if len(sys.argv) > 1 else os.environ.get("PHOTO_SRC", "")
+DST = os.path.join(ROOT, "素材", "照片")
 OUT_W, OUT_H = 170, 240
 QUALITY = 82
 
@@ -40,6 +42,9 @@ def crop_to_ratio(img, ratio=3 / 4, anchor="top"):
 
 
 def main():
+    if not SRC:
+        print("[错误] 未指定源照片目录。用法：python tools/import-photos.py <源照片目录>")
+        sys.exit(1)
     if not os.path.isdir(SRC):
         print("[错误] 源目录不存在：", SRC)
         sys.exit(1)

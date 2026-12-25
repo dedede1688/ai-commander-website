@@ -11,7 +11,7 @@
 
 | # | 红线 | 后果 |
 |---|---|---|
-| 1 | `release-manifest.json` 是**发布锁**（349 件 SHA-256），只能由 `node tools/build-release-manifest.cjs _site release-manifest.json` 重生成 | 不重生成 → CI 拒绝部署 |
+| 1 | `release-manifest.json` 是**发布锁**（350 件 SHA-256），只能由 `node tools/build-release-manifest.cjs _site release-manifest.json` 重生成 | 不重生成 → CI 拒绝部署 |
 | 2 | **`docs/archive/` 不能删改**：`tools/audit-home-book.cjs:18-29` 硬断言 `2026-10-22-explore-legacy.html` 的 SHA-256 = `CB851A72…` | 审计失败 → 发版挂掉 |
 | 3 | **`素材/` 整目录进包**，只放网页资产（印刷母版在 `_archive/书籍印刷/`，`.gitignore` 已加 `素材/*.pdf`） | 误提交 → 59 MB 母版推上线 |
 
@@ -75,7 +75,7 @@ curl.exe -sI https://www.ai-mmc.cn/              # 线上验收（不带 -k，�
 
 - **push `main`** → GitHub Actions 自动门禁 → 打包 `_site/` → 清单比对 → CloudBase 上传 → 清退役文件。
 - **发布内容没变就跳过上传**：CI 用 `tools/deploy-state.cjs` 算发布包指纹（与发布清单同一套哈希规则，不含时间戳），指纹存在 Actions 缓存里、**只有上传成功才写入**。内容与上次成功部署一致 → 跳过上传；缓存失效或无记录 → 照常上传。纯文档/纯工具的提交不再赌一次 25~72 分钟的上传。
-- 发布面 = 根 `*.html/*.js/*.css` + `robots.txt`/`sitemap.xml`/`CNAME` + `素材/` + `supply-chain/` = **349 件**；`member-data.js` 被 CI 排除。
+- 发布面 = 根 `*.html/*.js/*.css` + `robots.txt`/`sitemap.xml`/`CNAME` + `素材/` + `supply-chain/` = **350 件**；`member-data.js` 被 CI 排除。
 - 上传增量幂等，单次限时 45 分钟，最多 3 轮。
 - 提交前：`git status` 里无 `_site/` `_stage/` `_archive/`；已跟踪文件除本次改动外无意外变更。
 - 本机 SSH 不可用，走 HTTPS；报 `GH007` 是账号「阻止暴露私人邮箱的命令行推送」拦截，关闭该设置或改用 `noreply` 邮箱。

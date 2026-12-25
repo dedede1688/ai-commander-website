@@ -12,7 +12,7 @@ import io
 import os
 import importlib.util
 
-SITE = "D:/AI指挥官-网站"
+SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://www.ai-mmc.cn"
 LASTMOD = "2026-10-22"
 
@@ -34,6 +34,7 @@ STATIC = [
     ("enterprise.html", "weekly", "0.8"),
     ("learning.html", "weekly", "0.8"),
     ("cooperate.html", "weekly", "0.8"),
+    ("course.html", "weekly", "0.8"),
 ]
 
 lines = [

@@ -66,13 +66,16 @@
 }</script>
 </head><body data-page="index" class="home-page">
 <a class="skip-link" href="#main">跳到正文</a><span id="xf-promo-flash-guard" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)"><!-- 先锋券首页广告闪现防护：JS 在解析 body 之前无法运行，此占位符无用；真正防护来自下方 head 注入的样式 --></span>
+<script src="xianfeng-config.js?v=1"></script>
 <script>
 /* 先锋券到期闪现防护：尽可能早地将过期 class 加到 <html>，
    配合 home-book.css 中的 .xf-promo-expired #promo { display:none }，
-   在页面首次绘制前就把 #promo 隐藏，避免先渲染再闪没。 */
+   在页面首次绘制前就把 #promo 隐藏，避免先渲染再闪没。
+   截止时间来自 xianfeng-config.js（唯一配置源）。 */
 (function () {
   try {
-    if (Date.UTC(2026, 10, 30, 16, 0, 0) - new Date() <= 0) {
+    var d = (window.XIANFENG_CONFIG || {}).deadline;
+    if (typeof d === "number" && d - new Date() <= 0) {
       var html = document.documentElement;
       html.className = (html.className + ' xf-promo-expired').trim();
     }
@@ -127,5 +130,5 @@
 <div class="ads-modal-foot"><span>点击海报查看李忠仁个人主页</span><a class="ads-modal-cta" href="member-li-zhong-ren.html">了解李忠仁 →</a></div>
 </div>
 </div>
-<script src="shared.js?v=35"></script><script src="landing.js?v=8"></script><script src="home-ads.js?v=9"></script>
+<script src="shared.js?v=35"></script><script src="landing.js?v=9"></script><script src="home-ads.js?v=9"></script>
 </body></html>

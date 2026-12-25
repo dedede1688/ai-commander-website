@@ -190,7 +190,28 @@
   function fmtSize(n) { return n >= 1024 * 1024 ? (n / 1024 / 1024).toFixed(1) + "MB" : Math.max(1, Math.round(n / 1024)) + "KB"; }
   function extOf(name) { const m = name.toLowerCase().match(/\.([a-z0-9]+)$/); return m ? m[1] : ""; }
   function renderList() {
-    hwList.innerHTML = picked.map((f, i) => `<li><span class="hw-name">${f.name}</span><span class="hw-size">${fmtSize(f.size)}</span><button type="button" class="hw-remove" data-rm="${i}" aria-label="移除 ${f.name}">×</button></li>`).join("");
+    /* 文件名来自本地选择/拖放，是不可信输入：只用 DOM API + textContent 渲染，
+       不拼 innerHTML，避免文件名里的引号/尖括号被当成 HTML 解释。 */
+    hwList.textContent = "";
+    picked.forEach(function (f, i) {
+      var li = document.createElement("li");
+      var name = document.createElement("span");
+      name.className = "hw-name";
+      name.textContent = f.name;
+      var size = document.createElement("span");
+      size.className = "hw-size";
+      size.textContent = fmtSize(f.size);
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "hw-remove";
+      btn.dataset.rm = String(i);
+      btn.setAttribute("aria-label", "移除 " + f.name);
+      btn.textContent = "×";
+      li.appendChild(name);
+      li.appendChild(size);
+      li.appendChild(btn);
+      hwList.appendChild(li);
+    });
     hwSubmit.disabled = picked.length === 0;
   }
   function addFiles(list) {

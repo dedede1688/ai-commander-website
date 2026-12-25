@@ -97,8 +97,15 @@ jobs:
       # ---------------------------------------------------------------
       - name: DNS CNAME 解析查询
         id: dns
+        env:
+          # 手动输入经 env 传入并校验，不直接展开进 shell（防命令注入）
+          DNS_TARGET: ${{ inputs.dns_target }}
         run: |
-          TARGET="${{ inputs.dns_target }}"
+          TARGET="$DNS_TARGET"
+          if [ -z "$TARGET" ] || [ ${#TARGET} -gt 253 ] || ! printf '%s' "$TARGET" | grep -Eq '^[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?(\.[A-Za-z0-9]([A-Za-z0-9-]{0,61}[A-Za-z0-9])?)*$'; then
+            echo "::error::dns_target 不是合法域名：$TARGET"
+            exit 1
+          fi
           CNAME=$(dig +short "$TARGET" CNAME 2>/dev/null || echo "<dig 未安装或解析失败>")
           {
             echo "## 步骤 2：DNS CNAME 解析"
@@ -551,17 +558,20 @@ jobs:
       # ---------------------------------------------------------------
       - name: 汇总
         if: always()
+        env:
+          # 步骤输出经 env 传入，不直接插值进 shell 脚本
+          LIST_CONCL: ${{ steps.list-env.conclusion }}
+          DETAIL_CONCL: ${{ steps.env-detail.conclusion }}
+          DNS_CNAME: ${{ steps.dns.outputs.cname }}
+          DEFAULT_DOMAIN: ${{ steps.env-detail.outputs.default_domain }}
+          MATCHED_ALIASES: ${{ steps.list-env.outputs.matched_aliases }}
+          MATCH_COUNT: ${{ steps.list-env.outputs.match_count }}
+          DIRECT_MATCH: ${{ steps.list-env.outputs.direct_match }}
+          MULTI_MATCH: ${{ steps.list-env.outputs.multi_match }}
+          HAS_STATIC_DOMAINS: ${{ steps.list-env.outputs.has_static_domains }}
+          ENV_ALIASES: ${{ steps.list-env.outputs.env_aliases }}
+          ENV_SOURCE: ${{ steps.read-env.outputs.source }}
         run: |
-          LIST_CONCL=${{ steps.list-env.conclusion }}
-          DETAIL_CONCL=${{ steps.env-detail.conclusion }}
-          DNS_CNAME=${{ steps.dns.outputs.cname }}
-          DEFAULT_DOMAIN=${{ steps.env-detail.outputs.default_domain }}
-          MATCHED_ALIASES=${{ steps.list-env.outputs.matched_aliases }}
-          MATCH_COUNT=${{ steps.list-env.outputs.match_count }}
-          DIRECT_MATCH=${{ steps.list-env.outputs.direct_match }}
-          MULTI_MATCH=${{ steps.list-env.outputs.multi_match }}
-          HAS_STATIC_DOMAINS=${{ steps.list-env.outputs.has_static_domains }}
-          ENV_ALIASES=${{ steps.list-env.outputs.env_aliases }}
 
           # 顶层汇总表
           {
@@ -569,7 +579,7 @@ jobs:
             echo ""
             echo "| 项 | 结论 |"
             echo "|---|---|"
-            echo "| 步骤 1（env 来源）| ${{ steps.read-env.outputs.source }} |"
+            echo "| 步骤 1（env 来源）| $ENV_SOURCE |"
             echo "| 步骤 2（DNS CNAME）| \`$DNS_CNAME\` |"
             echo "| 步骤 4（列环境）| $LIST_CONCL |"
             echo "| 步骤 5（托管详情）| $DETAIL_CONCL |"

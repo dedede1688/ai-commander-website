@@ -8,10 +8,11 @@
    - 不记录领取结果，不判断余量，不代替小程序执行限领、停券或券作废；
    - 到期后只关闭网页入口并停用按钮，小程序侧规则另行执行。 */
 (function () {
+  var XF_CFG = window.XIANFENG_CONFIG || {};
   var CONFIG = {
-    /* 北京时间 2026-11-30 24:00 = UTC 2026-11-30 16:00:00。
+    /* 截止时间来自 xianfeng-config.js（唯一配置源）。
        用 UTC 时间戳，避免访问者设备时区造成提前或延后关闭。 */
-    deadline: Date.UTC(2026, 10, 30, 16, 0, 0),
+    deadline: XF_CFG.deadline,
     expiredClass: 'xf-expired',
     claimUrl: "", /* 为空的现状：点击打开小程序二维码；填入后新窗口打开 */
   };

@@ -25,7 +25,7 @@ import qrcode
 from PIL import Image, ImageDraw, ImageFont
 from qrcode.constants import ERROR_CORRECT_Q
 
-SITE = "D:/AI指挥官-网站"
+SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE_URL = "https://www.ai-mmc.cn"
 OUT = os.path.join(SITE, "素材/二维码/成员")
 

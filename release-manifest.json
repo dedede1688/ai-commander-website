@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-12T02:57:19.723Z",
+  "generatedAt": "2026-12-25T16:53:48.200Z",
   "site": "https://www.ai-mmc.cn",
-  "fileCount": 349,
+  "fileCount": 350,
   "note": "文本文件哈希按 LF 归一化；本文件是人工审核过的发布清单，内容变化必须重新生成并复审。",
   "files": [
     {
@@ -403,7 +403,7 @@
     {
       "path": "book.html",
       "bytes": 30172,
-      "sha256": "5c309e01f9813cdbd81d504aa71406a098b0eca3a250b01e0a27091c6506e00c",
+      "sha256": "0f13983206619fc20587c1cdbbc9c478adc492e695e97b9c8ef2735a4647803e",
       "kind": "text"
     },
     {
@@ -462,8 +462,8 @@
     },
     {
       "path": "course.js",
-      "bytes": 26230,
-      "sha256": "e3b826b8d094f500391ba2cfe4cb885508ccc418ffcdf47c1ba0a16c0273c62d",
+      "bytes": 26905,
+      "sha256": "701ae6d62ac50ea2dfca90a962bf8a8a8dab084c87254884635472cbf4e611aa",
       "kind": "text"
     },
     {
@@ -510,14 +510,14 @@
     },
     {
       "path": "index.html",
-      "bytes": 20253,
-      "sha256": "bdd417a70b3a13c6a5cb28e38e5954a13747996017b6e3fe8866a2462c43e8aa",
+      "bytes": 20412,
+      "sha256": "391479e9d20c33a3e0e38304ad43bcfe6e9277fa9e939eedf036fa3c33edcb06",
       "kind": "text"
     },
     {
       "path": "landing.js",
-      "bytes": 8161,
-      "sha256": "7c455eea2148bc12e791febf7990b8c23004adedc5374f8d5c7b04cd36f518b0",
+      "bytes": 8146,
+      "sha256": "ccd19343923582b2af1444029d9ba873329a760e7bc518952169dc1b686543f3",
       "kind": "text"
     },
     {
@@ -2081,6 +2081,12 @@
       "kind": "text"
     },
     {
+      "path": "xianfeng-config.js",
+      "bytes": 465,
+      "sha256": "53e3287c490349c2bd51cfaebd53ea6fabefc141326e43dd68582bf7526bdb65",
+      "kind": "text"
+    },
+    {
       "path": "xianfeng.css",
       "bytes": 18317,
       "sha256": "91510ba640dfcb66873c6b9abae218b2afbfd377c1a6627b600bb8b3c64937ec",
@@ -2088,14 +2094,14 @@
     },
     {
       "path": "xianfeng.html",
-      "bytes": 15032,
-      "sha256": "fcb11f5fd77eb94ab415ab5982dd1394c96ff1121a00b8f24b88667a17467c51",
+      "bytes": 15083,
+      "sha256": "f44c467a09a58e077e84f111599c6c647b391581b56dce7461227914f842c392",
       "kind": "text"
     },
     {
       "path": "xianfeng.js",
-      "bytes": 4705,
-      "sha256": "8350b17898a180a156e8951364bae98b48ed5c3316bc80b060654a7bcd9aa1b1",
+      "bytes": 4736,
+      "sha256": "11e077bb5cd0a1adfb5344049caa2fd004dca3bae3018f3f5aca402ec15452f8",
       "kind": "text"
     }
   ]
