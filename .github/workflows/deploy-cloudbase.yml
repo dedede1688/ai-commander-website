@@ -85,11 +85,16 @@ jobs:
             echo "::notice::发布内容有变化或无上次记录 → 需要上传"
           fi
 
+      # 以下三步只在上传时才有意义（跳过上传时不需要装 CLI / 删 .git / 清残留），
+      # 全部挂上同一个条件，保证跳过路径几十秒结束。
       - name: Install CloudBase CLI
+        if: steps.publish.outputs.needs_upload == 'true'
         run: npm install -g @cloudbase/cli
 
       - name: Remove .git directory
+        if: steps.publish.outputs.needs_upload == 'true'
         run: rm -rf .git
+
 
       # ===== 部署到目标环境 =====
       # 部署目标编号不在代码里硬编码。以后换环境只需在网页上改一个值，
@@ -157,7 +162,10 @@ jobs:
       # 增量部署不会删除线上多余文件，这里清理已下线的历史残留（幂等）。
       # 新增下线页面时往列表追加路径；确认清完后可整块删除本步骤。
       # member-data.js 属刀8 排除出发布包的 dev-only 数据源，靠本列表清掉线上存量副本。
+      # 注意：tcb login 发生在上面的 Deploy 步骤里；跳过上传时该步骤被跳过，
+      # 这里若无条件执行会在未登录状态下调 tcb（被 || echo 吞掉，但会白跑并刷错误）。
       - name: Remove retired files from hosting
+        if: steps.publish.outputs.needs_upload == 'true'
         env:
           TCB_ENV_ID: ${{ vars.CLOUDBASE_ENV_ID || secrets.CLOUDBASE_ENV_ID }}
         run: |

@@ -12,7 +12,8 @@
  * 规则 B（内容校验，必过）
  *   若本次改动（HEAD 提交 + 工作区未提交）触及「发布面」文件，
  *   却没有任何进度文件被同时新增或修改 → 失败，提示补写进度。
- *   发布面 = 根目录 *.html/*.css/*.js、素材/、supply-chain/、release-manifest.json
+ *   发布面 = 根目录 *.html/*.css/*.js、robots.txt/sitemap.xml/CNAME、
+ *            素材/、supply-chain/、release-manifest.json
  *   豁免：提交信息含 [skip-progress]
  */
 
@@ -97,6 +98,7 @@ function checkForm() {
 function isPublishSurface(rel) {
   const p = rel.split('\\').join('/');
   if (p === 'release-manifest.json') return true;
+  if (p === 'robots.txt' || p === 'sitemap.xml' || p === 'CNAME') return true;
   if (p.startsWith('素材/') || p.startsWith('supply-chain/')) return true;
   if (p.includes('/')) return false; // 只有根目录的 html/css/js 属于发布面
   return /\.(html|css|js)$/i.test(p);
@@ -159,6 +161,9 @@ function selfTest() {
   assert(isPublishSurface('素材/广告/a.webp'), '素材属发布面');
   assert(isPublishSurface('supply-chain/index.html'), '子站属发布面');
   assert(isPublishSurface('release-manifest.json'), '发布锁属发布面');
+  assert(isPublishSurface('robots.txt'), 'robots.txt 属发布面');
+  assert(isPublishSurface('sitemap.xml'), 'sitemap.xml 属发布面');
+  assert(isPublishSurface('CNAME'), 'CNAME 属发布面');
   assert(!isPublishSurface('tools/check-progress.cjs'), '工具不是发布面');
   assert(!isPublishSurface('docs/进度/x.md'), '文档不是发布面');
   assert(!isPublishSurface('AGENTS.md'), 'AGENTS.md 不是发布面');
