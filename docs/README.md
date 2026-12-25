@@ -35,7 +35,9 @@ _archive/                  本地归档（书籍印刷 / 审核档案 / 宣传�
 _site/ _stage/ _final_verify/ .tmp/ .dumate/ node_modules/    本地痕迹，可重建
 ```
 
-**锁定目录（AI 不要动）**：`docs/archive/`（CI 哈希锁）｜`docs/audit-2026-11-02/`、`docs/mockups/`（已跟踪）｜`docs/course-redesign/`（`course.html` 注释引用）
+**锁定目录（AI 不要动）**：`docs/archive/`（CI 哈希锁）｜`docs/audit-2026-11-02/`、`docs/mockups/`（已跟踪）
+
+> `course.html:35,45` 与 `course.css:12` 的注释提到 `docs/course-redesign/`（2026-11-06 历史设计稿，已于 2026-12-25 清理时删除）。仅注释，无运行依赖。
 
 ## 工作进度索引
 
@@ -62,7 +64,7 @@ _site/ _stage/ _final_verify/ .tmp/ .dumate/ node_modules/    本地痕迹，可
 | SSL 证书 | **2027-02-22** | 访客被 Chrome 拦（内容仍在） |
 
 > **证书自动续费 ≠ 自动部署**：系统会自动重签新证书（¥0），但**仍需手动部署一次到 CloudBase**，否则照样断。
-> 根域 `ai-mmc.cn` 当前不通（网关返回 `INVALID_HOST`，需标准版套餐 ¥199/月，已决定不升级）。
+> 根域 `ai-mmc.cn` 当前不通（网关返回 `INVALID_HOST`，需标准版套餐 ¥199/月）。**已决定不处理**，维持 www 单一入口。
 
 ## 待办（按优先级）
 

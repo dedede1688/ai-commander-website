@@ -51,7 +51,8 @@
 ## 四、目录纪律
 
 - `docs/` 根目录**只允许** `README.md` + `进度/` 目录；新分析文档 → `_archive/审核档案/分析文档/`。
-- **锁定目录，AI 不要动**：`docs/archive/`（CI 哈希锁）、`docs/audit-2026-11-02/`、`docs/mockups/`（已跟踪）、`docs/course-redesign/`（`course.html` 注释引用）。
+- **锁定目录，AI 不要动**：`docs/archive/`（CI 哈希锁）、`docs/audit-2026-11-02/`、`docs/mockups/`（已跟踪）。
+- `course.html:35,45` 与 `course.css:12` 的**注释**提到 `docs/course-redesign/`（2026-11-06 的历史设计稿，已于 2026-12-25 清理时删除）。仅注释，无运行依赖。
 - `_site/` `_stage/` 是构建产物，可重建，别提交；本地数据（`output/` `_archive/` `.dumate/` 等）在 `.git/info/exclude`。
 
 ## 五、命令
